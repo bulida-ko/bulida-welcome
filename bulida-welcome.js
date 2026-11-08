@@ -23,7 +23,20 @@
 // tagline   한 줄 소개 (아이콘 아래 큰 글씨)
 // points    특징 2~3개
 // cta       이동 버튼 문구
+// isNew     새로 나온 앱이면 true. 이름 옆에 NEW 표시
 export const BULIDA_APPS = [
+  {
+    appName: "pixeleater",
+    title: "우르르 두더지 광산",
+    kind: "game",
+    isNew: true,
+    icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-ecfd2ba7-2a6f-4bbb-b74a-d2c85b9bb039.png",
+    color: "#E58100",
+    reward: "15판을 깰 때마다\n토스포인트를 {10원}까지 드려요",
+    tagline: "두더지 떼와 함께\n픽셀 그림을 색깔별로 캐요",
+    points: ["숨겨진 토스포인트를 캐봐요", "두더지들이 우르르 몰려가 곡괭이질해요", "둘러싸인 비즈는 어떻게 캘까 고민해요"],
+    cta: "두더지들과 광산 캐러 가기",
+  },
   {
     appName: "leorescue",
     title: "레오의 구출작전",
@@ -316,8 +329,19 @@ img { display: block; }
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 .offer-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.offer-text strong { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-.offer-text span {
+.offer-text strong { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+.new {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f04452;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.offer-text > span {
   font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
@@ -377,6 +401,9 @@ img { display: block; }
   position: absolute;
   top: calc(18px + var(--safe-t));
   left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
@@ -748,8 +775,10 @@ export function showBulidaWelcome({ from, openURL, onClose, onSlide, apps: allAp
       b.type = "button";
       b.appendChild(img(app.icon));
       const text = el("span", "offer-text");
+      const name = el("strong", null, app.title);
+      if (app.isNew) name.appendChild(el("span", "new", "NEW"));
       text.append(
-        el("strong", null, app.title),
+        name,
         el("span", null, app.tagline ? app.tagline.replace(/\n/g, " ") : app.kind === "game" ? "게임" : "앱"),
       );
       b.appendChild(text);
@@ -778,7 +807,9 @@ export function showBulidaWelcome({ from, openURL, onClose, onSlide, apps: allAp
     card.style.setProperty("--c", color(app));
 
     const hero = el("div", "app-hero");
-    hero.appendChild(el("span", "app-kind", app.kind === "game" ? "게임" : "앱"));
+    const kind = el("span", "app-kind", app.kind === "game" ? "게임" : "앱");
+    if (app.isNew) kind.appendChild(el("span", "new", "NEW"));
+    hero.appendChild(kind);
     const icon = img(app.icon, "app-icon", app.title + " 아이콘");
     icon.loading = "lazy";
     hero.append(icon, el("p", "app-title", app.title));

@@ -77,6 +77,7 @@ showBulidaWelcome({ from: "minigolf", openURL });
 | `tagline` | 큰 한 줄 소개. `\n` 으로 줄바꿈 (두 줄, 줄당 12자 안팎이 보기 좋다) |
 | `points` | 특징 2~3개 (한 줄에 들어가게 20자 안쪽) |
 | `cta` | 이동 버튼 문구 |
+| `isNew` | 새로 나온 앱이면 `true`. 목록과 슬라이드에서 이름 옆에 NEW 배지 |
 
 ## 확인할 것
 
