@@ -26,6 +26,18 @@
 // isNew     새로 나온 앱이면 true. 이름 옆에 NEW 표시
 export const BULIDA_APPS = [
   {
+    appName: "chessmaster",
+    title: "오디세이 체스",
+    kind: "game",
+    isNew: true,
+    icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-6c4ec1ac-3e42-40fa-a1d4-4bad6ca08b3d.png",
+    color: "#12798A",
+    reward: "오늘의 문제를 다 풀면\n토스포인트를 매일 {2원}씩 받아요",
+    tagline: "체스로 떠나는\n100화의 오디세이 모험",
+    points: ["체크메이트 문제가 매일 3개씩 나와요", "이야기 10화를 깰 때마다 2원을 더 받아요", "내 실력에 맞는 AI와 등급전을 둬요"],
+    cta: "오늘의 체크메이트 풀러 가기",
+  },
+  {
     appName: "pixeleater",
     title: "우르르 두더지 광산",
     kind: "game",
@@ -80,17 +92,6 @@ export const BULIDA_APPS = [
     tagline: "하루 3분도 걸리지 않는\n라운딩을 즐겨봐요",
     points: ["코스가 매일 새로 바뀌어요", "매일 들어오면 새 공과 멀리건을 드려요", "지난 코스도 다시 쳐 볼 수 있어요"],
     cta: "오! 나이스 샷!",
-  },
-  {
-    appName: "coinpusher",
-    title: "밀다 보니 커피 한 잔",
-    kind: "app",
-    icon: "https://static.toss.im/appsintoss/38941/979c2247-4eb5-4976-a9db-c91f39a22eee.png",
-    color: "#8B5A3C",
-    reward: "무료 200코인을 놓기만 해도\n토스포인트 {10원}을 바로 받아요",
-    tagline: "코인을 밀다 보면\n진짜 커피 한 잔이 생겨요",
-    points: ["진짜처럼 손맛 있는 코인 푸셔예요", "떨어진 코인은 차곡차곡 쌓여요", "모은 코인으로 커피쿠폰을 받아요"],
-    cta: "코인 밀고 커피쿠폰 받기",
   },
   {
     appName: "jubjubinfo",
