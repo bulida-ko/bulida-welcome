@@ -31,8 +31,7 @@ export const BULIDA_APPS = [
     title: "애니멀 슬라이드",
     kind: "game",
     isNew: true,
-    // TODO 콘솔 아이콘 URL(static.toss.im/...)로 바꾸기
-    icon: new URL("./icons/animalslide.png", import.meta.url).href,
+    icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-2b9e4b67-9545-4914-a5d4-2dba6f1ec56a.png",
     color: "#3BA7FF",
     reward: "오늘의 순위 1등이 되면\n토스포인트 {매일 300원}을 드려요",
     tagline: "큐브 동물과 보드 타고\n눈 언덕을 내려가요",
@@ -44,8 +43,7 @@ export const BULIDA_APPS = [
     title: "둘러앉아",
     kind: "game",
     isNew: true,
-    // TODO 콘솔 아이콘 URL(static.toss.im/...)로 바꾸기
-    icon: new URL("./icons/dulleoanja.png", import.meta.url).href,
+    icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-ebd3239c-97b4-4b2f-ab4f-3a69afb5ec54.png",
     color: "#C8793A",
     tag: "혜택 없음",
     tagline: "모여 앉아 저마다 폰으로\n보드게임 한 판",
