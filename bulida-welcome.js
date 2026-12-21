@@ -24,7 +24,34 @@
 // points    특징 2~3개
 // cta       이동 버튼 문구
 // isNew     새로 나온 앱이면 true. 이름 옆에 NEW 표시
+// tag       reward 가 없는 앱만. 목록 오른쪽에 빨간 배지로 (예: "혜택 없음")
 export const BULIDA_APPS = [
+  {
+    appName: "animalslide",
+    title: "애니멀 슬라이드",
+    kind: "game",
+    isNew: true,
+    // TODO 콘솔 아이콘 URL(static.toss.im/...)로 바꾸기
+    icon: new URL("./icons/animalslide.png", import.meta.url).href,
+    color: "#3BA7FF",
+    reward: "오늘의 순위 1등이 되면\n토스포인트 {매일 300원}을 드려요",
+    tagline: "큐브 동물과 보드 타고\n눈 언덕을 내려가요",
+    points: ["뜬 채로 묘기 부리고 내려앉을 곳을 골라요", "코스마다 규칙이 달라 지루할 틈이 없어요", "동물 친구마다 재주가 하나씩 있어요"],
+    cta: "눈 언덕 내려가러 가기",
+  },
+  {
+    appName: "dulleoanja",
+    title: "둘러앉아",
+    kind: "game",
+    isNew: true,
+    // TODO 콘솔 아이콘 URL(static.toss.im/...)로 바꾸기
+    icon: new URL("./icons/dulleoanja.png", import.meta.url).href,
+    color: "#C8793A",
+    tag: "혜택 없음",
+    tagline: "모여 앉아 저마다 폰으로\n보드게임 한 판",
+    points: ["결!합!·원카드·요트 다이스 등 18종", "설치·로그인·광고 없이 바로 해요", "혼자라면 봇을 불러서 해요"],
+    cta: "둘러앉아 한 판 하러 가기",
+  },
   {
     appName: "chessmaster",
     title: "오디세이 체스",
@@ -32,9 +59,9 @@ export const BULIDA_APPS = [
     isNew: true,
     icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-6c4ec1ac-3e42-40fa-a1d4-4bad6ca08b3d.png",
     color: "#12798A",
-    reward: "오늘의 문제를 다 풀면\n토스포인트를 매일 {2원}씩 받아요",
+    reward: "스토리 모드를 모두 깨면 {총 500원},\n오늘의 문제를 풀면 {매일 2원}을 받아요",
     tagline: "체스로 떠나는\n100화의 오디세이 모험",
-    points: ["체크메이트 문제가 매일 3개씩 나와요", "이야기 10화를 깰 때마다 2원을 더 받아요", "내 실력에 맞는 AI와 등급전을 둬요"],
+    points: ["체크메이트 문제가 매일 3개씩 나와요", "이야기 10화를 깰 때마다 2원을 받아요", "내 실력에 맞는 AI와 등급전을 둬요"],
     cta: "오늘의 체크메이트 풀러 가기",
   },
   {
@@ -44,7 +71,7 @@ export const BULIDA_APPS = [
     isNew: true,
     icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-ecfd2ba7-2a6f-4bbb-b74a-d2c85b9bb039.png",
     color: "#E58100",
-    reward: "15판을 깰 때마다\n토스포인트를 {10원}까지 드려요",
+    reward: "스토리 모드를 모두 깨면\n토스포인트 {총 1,000원}을 받아요",
     tagline: "두더지 떼와 함께\n픽셀 그림을 색깔별로 캐요",
     points: ["숨겨진 토스포인트를 캐봐요", "두더지들이 우르르 몰려가 곡괭이질해요", "둘러싸인 비즈는 어떻게 캘까 고민해요"],
     cta: "두더지들과 광산 캐러 가기",
@@ -55,7 +82,7 @@ export const BULIDA_APPS = [
     kind: "game",
     icon: "https://static.toss.im/appsintoss/38941/d6095109-647d-43ff-aa61-98d44e1d664a.png",
     color: "#F2994A",
-    reward: "별을 다 모을 때마다\n토스포인트를 {500원}까지 드려요",
+    reward: "스토리 모드를 모두 깨면\n토스포인트 {총 3,000원}을 받아요",
     tagline: "퍼즐을 풀어서\n동물 친구들을 구해 주세요",
     points: ["귀여운 동물들이 기다리고 있어요", "스테이지마다 새로운 미션이 나와요", "잠깐씩 가볍게 즐길 수 있어요"],
     cta: "레오의 친구들을 구하러 가봐요",
@@ -66,7 +93,7 @@ export const BULIDA_APPS = [
     kind: "game",
     icon: "https://static.toss.im/appsintoss/38941/81e19af1-8cee-4ec3-b2c1-bd918214db7a.png",
     color: "#B5532E",
-    reward: "제갈량과 겨뤄 이기면\n토스포인트 {300원} 받을 수 있어요",
+    reward: "스토리 모드를 모두 깨면\n토스포인트 {총 2,500원}을 받아요",
     tagline: "AI와 한 판 두고\n내 장기 급수를 알아보세요",
     points: ["18급부터 9단까지 실력을 매겨 드려요", "삼국지 등장인물과 장기 두고 토스포인트 받아요", "내 급수에 맞는 상대와 둘 수 있어요"],
     cta: "제갈선생, 장 받으시오!",
@@ -77,7 +104,7 @@ export const BULIDA_APPS = [
     kind: "game",
     icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-bc314343-c485-4349-a3d2-d1d0f009fed8.png",
     color: "#7B4DFF",
-    reward: "오늘의 곡을 플레이 하면\n토스포인트를 매일 {4원}씩 받아요",
+    reward: "오늘의 곡을 플레이 하면\n토스포인트 {매일 4원}을 받아요",
     tagline: "음악에 맞춰\n떨어지는 색상의 패드를 터치해요",
     points: ["박자에 맞춰 손가락으로 탭 하거나 드래그", "내 폰에 맞게 박자를 맞춰 드려요", "곡마다 최고 기록에 도전할 수 있어요"],
     cta: "리듬에 맞춰 탭!",
@@ -88,7 +115,7 @@ export const BULIDA_APPS = [
     kind: "game",
     icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-45224996-3ab8-4179-ac44-b74e7d2223be.png",
     color: "#2FA35B",
-    reward: "오늘의 3홀만 쳐도\n토스포인트 {2원}이 매일 쌓여요",
+    reward: "오늘의 3홀만 쳐도\n토스포인트 {매일 2원}이 쌓여요",
     tagline: "하루 3분도 걸리지 않는\n라운딩을 즐겨봐요",
     points: ["코스가 매일 새로 바뀌어요", "매일 들어오면 새 공과 멀리건을 드려요", "지난 코스도 다시 쳐 볼 수 있어요"],
     cta: "오! 나이스 샷!",
@@ -99,7 +126,7 @@ export const BULIDA_APPS = [
     kind: "app",
     icon: "https://static.toss.im/appsintoss/38941/live-managed-v1-9295ed7b-30c3-44d9-8d00-9511d72fb0ee.png",
     color: "#655DFF",
-    reward: "주식투자하면 필수 앱!\n오를지 내릴지 맞추면 종목마다 토스포인트 {2원}을 드려요",
+    reward: "주식투자하면 필수 앱!\n오를지 내릴지 맞추면 토스포인트 {종목당 2원}을 드려요",
     points: ["하루에 대형주 21종목이 준비돼요", "25년차 투자전문가와 AI가 들려주는 팟캐스트가 무료에요", "무료 투자서적 1페이지만 읽어도 토스포인트를 받아요"],
     cta: "이 종목, 오를지 내릴지 맞춰보기",
   },
@@ -362,6 +389,7 @@ img { display: block; }
   font-weight: 800;
 }
 .offer-pay .coin { font-size: 15px; }
+.offer-tag { background: #ffe3e5; color: #e42939; padding: 7px 10px; }
 .offer-go { flex: none; width: 8px; height: 8px; border: solid #c5ccd4; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-right: 4px; }
 
 .intro-foot { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -656,10 +684,10 @@ function eulReul(word) {
   return code % 28 ? "을" : "를";
 }
 
-// reward 의 첫 {강조} 를 금액 배지로 쓴다
+// reward 의 {강조} 를 모두 이어 금액 배지로 쓴다
 function rewardAmount(app) {
-  const m = app.reward && app.reward.match(/\{([^}]*)\}/);
-  return m ? m[1] : null;
+  const m = app.reward && app.reward.match(/\{[^}]*\}/g);
+  return m ? m.map((s) => s.slice(1, -1)).join(" + ") : null;
 }
 
 function img(src, cls, alt = "") {
@@ -788,6 +816,8 @@ export function showBulidaWelcome({ from, openURL, onClose, onSlide, apps: allAp
         const pay = el("span", "offer-pay");
         pay.append(el("i", "coin"), amount);
         b.appendChild(pay);
+      } else if (app.tag) {
+        b.appendChild(el("span", "offer-pay offer-tag", app.tag));
       } else {
         b.appendChild(el("i", "offer-go"));
       }
